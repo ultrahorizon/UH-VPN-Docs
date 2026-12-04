@@ -1,203 +1,54 @@
-Ubuntu Setup Guide
-==================
+Your first Ubuntu deployment
+============================
 
-This guide is a walkthrough tutorial on setting up UH VPN for a machine running Ubuntu. This machine
-can be either virtual or physical, but must satisfy the following requirements:
+You need a UH VPN group with administrator access, a supported Ubuntu host,
+and a hostname or IP address your clients can reach. For a new organisation,
+`request a quote <https://uh-vpn.com/#quote>`_.
 
-* **OS**: Ubuntu 20.04 (focal), 22.04 (jammy) or 24.04 (noble)
-* **RAM**: minimum 100MB (1GB preferable)
-* **Network**: Machine accessible either by public IP address, hostname or dynamic DNS.
+1. Prepare the network
+----------------------
 
-This particular guide can be adapted to suit any cloud providers offering Ubuntu instances
-as well as on-premise machines configured with Ubuntu.
+Choose the VPN transport and port, for example UDP 443. Allow incoming
+connections to that port in the host and network firewalls. If the machine is
+behind a gateway, forward the port to it. The host must be able to reach
+``https://uh-vpn.com`` to fetch settings and authenticate connections.
+The server can receive configuration notifications on TCP 2802 and also polls
+for changes. Choose a tunnel network that does not overlap the networks your
+users need to reach.
 
-If you wish to explore UH VPN advanced options or modify the sample deployments consult the extensive
-documentation on this site.
+2. Create the server in Management
+----------------------------------
 
-- `Step 1: Satisfying prerequisites`_
-- `Step 2: Create a Server on the UH VPN Website`_
-- `Step 3: Configuring the Ubuntu Server`_
-- `Step 4: Installing Client Apps`_
+Open `Management <https://uh-vpn.com/manage>`_, choose your group, then select
+**Servers → Add server**. Enter a recognisable name, the reachable endpoint,
+port and transport, and the tunnel network. Set DNS and routes for your
+network, then select **Create server**. See :doc:`../website/servers/creating`
+for the connection options.
 
+Open the server and choose **API token**. Copy the new token while it is
+visible. The Ubuntu service uses it to identify this particular VPN instance.
 
-Step 1: Satisfying prerequisites
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3. Start the instance
+---------------------
 
-1. Note down the public IPv4 address of the Ubuntu machine. This IP address needs to point directly
-   at the Ubuntu machine and not at a router or intermediate gateway.
-
-2. Ensure that the ports ``UDP 443`` and ``TCP 2802`` are open on your Ubuntu instance if a firewall is configured.
-   This guide will set up UH VPN clients to connect over ``UDP 443`` so this port must be open. Server configuration
-   updates are pushed over ``TCP 2802`` by the UH VPN API so this port must also be open.
-
-3. Ensure that either an SSH connection or console access to the machine is available.
-
-
-Step 2: Create a Server on the UH VPN Website
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The UH VPN `website`_ is the command and control centre for the VPN deployment. All VPN settings
-are managed through this interface. The first step (if you haven't done so already) is to
-purchase UH VPN. Once this is done, simply login and click on the group name that has
-been created for you and the following page will be presented:
-
-.. image:: /_static/setup-guides/group-page.png
-  :width: 600
-  :alt: Group Pager
-
-The first step is to create a UH VPN server, click the "Create New Server" button and the following
-page will be presented:
-
-.. image:: /_static/setup-guides/create-server.png
-  :width: 600
-  :alt: Create New Server
-
-Enter the following parameters:
-
-* **Name** : UDP
-* **Appearance Order** : 0
-* **Domain/IP Address** : IPv4 Address noted from the Ubuntu machine earlier
-* **Port** : 443
-* **UDP** : Enabled
-* **IPv4 Tunnel Network** : 172.31.255.0/24
-* **IPv6 Tunnel Network** : fe80::/64
-* **DNS Servers** : 1.1.1.1, 1.0.0.1
-* **Add Forwarding Rule** : Enabled
-* **Add NAT Rule** : Enabled
-
-Press submit and the server will then be created.
-
-.. note::
-    A full description of all parameters can be found on the `server creation docs page`_.
-
-Once created, press the |key_icon| icon to obtain a UH VPN API token for the server. Copy
-and paste this to somewhere safe as it'll be used later.
-
-Step 3: Configuring the Ubuntu Server
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Now it's time to SSH into the Ubuntu Server.
-
-The first step is to install the required dependencies:
+:doc:`Install the Ubuntu package <../servers/installation>`. Add the token
+to the following file, one token per line, and restart the service:
 
 .. code-block:: bash
 
-    sudo apt-get update
-    sudo apt-get install software-properties-common
+   sudoedit /etc/uh-vpn-server/tokens
+   sudo systemctl restart uh-vpn-server
+   sudo systemctl status uh-vpn-server
 
-Then it's time to add Ultra Horizon's package archive to the system sources:
+Use the :doc:`daemon log <../servers/logging>` to check that the instance
+started. A running management service can host more than one VPN instance.
 
-.. code-block:: bash
+4. Test a connection
+--------------------
 
-    sudo add-apt-repository ppa:ultrahorizon/ppa
-
-.. image:: /_static/setup-guides/ppa-confirm.png
-  :width: 500
-  :alt: PPA Confirm
-
-A prompt will then display information about the repository, accept this, then download the package information
-from this newly added archive:
-
-.. code-block:: bash
-
-    sudo apt-get update
-
-Once this is done, UH VPN Server software can now be downloaded through the apt package manager.
-
-.. code-block:: bash
-
-    sudo apt-get install uh-vpn-server
-
-Once installed check that the UH VPN Service is running:
-
-.. code-block:: bash
-
-    sudo service uh-vpn-server status
-
-The output should say **active (running)** as depicted below:
-
-.. image:: /_static/servers/service_status.png
-  :width: 600
-  :alt: Expected status
-
-Then to ensure UH VPN Server starts at boot, issue the following command:
-
-.. code-block:: bash
-
-    sudo systemctl enable uh-vpn-server
-
-Next it's time to add the UH VPN Server API token we obtained earlier. This will
-enable the UH VPN Server software to set up the VPN server on our server.
-
-.. code-block:: bash
-
-    sudo nano /etc/uh-vpn-server/tokens
-
-This will bring up an editor prompt like so:
-
-.. image:: /_static/servers/token_store.png
-  :width: 600
-  :alt: Token store
-
-In this example, the token (``0123456...``) has been appended to the file. Once this is done,
-save the file and exit the editor (Ctrl-X in nano).
-
-Now the server simply needs to be restarted in order to detect the new token:
-
-.. code-block:: bash
-
-    sudo service uh-vpn-server restart
-
-The server is now configured and ready to accept incoming VPN connections!
-
-.. note::
-    For advanced configurations of the server software follow the `server documentation`_.
-
-Step 4: Installing Client Apps
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This is the final step in the set up process. First login to the UH VPN `website`_ and navigate
-to the group you created earlier. Now it's time to make a new person who's authorised to access
-the VPN server you just created. Click the "Create New Person" button and the following
-page will be presented:
-
-.. image:: /_static/setup-guides/create-person.png
-  :width: 600
-  :alt: Create New Person
-
-Enter your name and email address, then press submit and the person will then be created.
-
-Next it's time to associate a device to the person that's just been created. To do so, click the
-name of the person and then press the "Add new device" button and the following page
-will be presented:
-
-.. image:: /_static/setup-guides/create-device.png
-  :width: 600
-  :alt: Create New Device
-
-Enter the following parameters:
-
-* **Name** : A name for the device. E.g. Android
-* **Expiry Date** : Leave unfilled unless you wish to specify a date for device revocation
-* **Expiry Time** : Leave unfilled unless you wish to specify a time for device revocation
-
-.. note::
-    A full description of all parameters can be found on the `device creation docs page`_.
-
-Press submit and the device will then be created. You will then receive an email with a one-time
-passcode (OTP). Download the UH VPN app for your platform and enter the OTP code to download
-the profile. Then you can **connect and enjoy a fast, secure and private VPN connection!**
-
-.. tip::
-    Instructions for client apps can be found on the `clients docs page`_.
-
-
-.. _installation instructions: servers/installation.html
-.. _website: https://uh-vpn.com
-.. _Creating Groups: ../website/groups/creating.html
-.. _server creation docs page: ../website/servers/creating.html
-.. |key_icon| image:: /_static/icons/key.svg
-  :alt: Key Icon
-.. _server documentation: ../servers/index.html
-.. _device creation docs page: ../website/devices/creating.html
-.. _clients docs page: ../clients/index.html
+In your group, open **People → Add person**, enter the recipient's name and
+email, then open that person and choose **Add device**. On the device, install
+the :doc:`UH VPN app <../clients/index>`, add the profile using the emailed
+code, select the new server and connect. Test a resource the VPN is intended
+to reach. A successful connection alone does not confirm the routes or DNS
+settings for that resource.

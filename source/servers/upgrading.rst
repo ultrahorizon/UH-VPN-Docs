@@ -1,30 +1,15 @@
-Upgrading
-=========
+Upgrade UH VPN Server
+=====================
 
-Upgrading UH VPN Server software is simple and is done via the apt package manager on Ubuntu.
-It is worth noting that this operation will restart all VPN servers in operation on the machine,
-having the effect of disconnecting all connected clients which will then subsequently reconnect
-after a period of around one minute.
-
-The first step is to update the package archives:
+Check the PPA candidate and install the available upgrade on the host:
 
 .. code-block:: bash
 
-    sudo apt-get update
+   sudo apt update
+   apt-cache policy uh-vpn-server openvpn
+   sudo apt install --only-upgrade uh-vpn-server
 
-To upgrade just UH VPN Server software issue the command:
-
-.. code-block:: bash
-
-    sudo apt-get install uh-vpn-server
-
-This will install any updates for the uh-vpn-server service or alert you if you are already
-on the latest version.
-
-**Alternatively**, UH VPN Server software is also upgradeable via the command:
-
-.. code-block:: bash
-
-    sudo apt-get upgrade
-
-However, doing so upgrades other packages already installed on the system.
+Schedule service restarts around active users. After the upgrade, check the
+:doc:`service and instance logs <logging>` and reconnect a test device. Review
+the OpenVPN package candidate separately if upgrading the underlying VPN
+binary as well.

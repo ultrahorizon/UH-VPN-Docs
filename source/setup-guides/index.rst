@@ -1,14 +1,13 @@
-Setup Guides
-~~~~~~~~~~~~
+Set up a deployment
+===================
 
-This chapter of the documentation site contains step by step instructions on how to set up UH VPN on a particular
-platform. The guides featured here are designed for cloud platforms and on-premise hardware and can be adapted
-to suit any particular need.
+Start with the Ubuntu walkthrough for a physical machine or virtual server.
+For a hosted deployment, the provider notes cover the network settings to
+check before following the same installation steps.
 
-If more information about a particular feature is required whilst reading the setup guides, the extensive
-documentation on this site details all aspects of UH VPN to cater for more advanced use cases.
+.. toctree::
+   :maxdepth: 1
 
-..  toctree::
-    :maxdepth: 1
-
-    Ubuntu <ubuntu>
+   ubuntu
+   aws
+   digital-ocean/index

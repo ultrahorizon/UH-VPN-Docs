@@ -3,10 +3,15 @@ Create a server
 
 In the group, choose **Servers → Add server**.
 
-* **Name and appearance order** identify the server and its position in the app.
+* **Name and appearance order** identify the server and its position in the
+  app's server list.
 * **Domain or IP address, port and UDP** specify the client-facing endpoint.
   Use an address reachable from the networks where clients will connect.
   Clear **UDP** for a TCP instance.
+* Under **Globe location**, choose a **Location source**. **Automatic** uses
+  the endpoint's location when available and falls back to London. To choose
+  a **Custom point**, search for a city or enter its latitude and longitude in
+  decimal degrees. Use negative values for south or west.
 * **Tunnel networks** assign addresses to VPN devices. Choose ranges that do
   not conflict with networks clients must reach. See :doc:`dualstack` for
   routed IPv6.

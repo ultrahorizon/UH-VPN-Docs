@@ -10,3 +10,7 @@ PNG, ideally 600 × 150 pixels. Choose the background and accent colours, check
 the preview and select **Save changes**. Device enrolment emails use the
 organisation logo when configured and the UH VPN logo otherwise. Native apps
 receive branding changes when their profiles refresh.
+
+Use **Preview server** to see where the globe centres for each server in the
+group. To move a server's marker, :doc:`edit its globe location
+<../servers/editing>`.

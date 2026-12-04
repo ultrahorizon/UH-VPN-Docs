@@ -1,10 +1,11 @@
 Management
 ==========
 
-Sign in to `Management <https://uh-vpn.com/manage>`_ and open a group. Use
-**Switch group** when you administer several organisations. A group contains
-servers and people. Each person can own several devices, each with its own
-enrolment code and credentials.
+Sign in to `Management <https://uh-vpn.com/manage>`_ and open a group. Regular
+administrators can use **Switch group** to choose among their assigned groups.
+Ultras use **All groups** to find any organisation. A group contains servers
+and people. Each person can own several devices, each with its own enrolment
+code and credentials.
 
 * **Servers** configures the VPN endpoints available to the group's devices.
 * **People** manages VPN users and their devices. Open a person to issue a device

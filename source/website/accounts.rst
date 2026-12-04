@@ -9,11 +9,12 @@ safe place. Sign out after using a shared computer.
 Ultra users
 -----------
 
-Ultra is the platform-wide staff role. An Ultra can open **All groups**, search
-for an organisation and select its name to open the group. Open **Licencing**
-for the plan and billing controls. Assigned group administrators open on
-**Servers**. For an Ultra without a group administrator assignment, the
-group opens on **Overview** with usage totals. See :doc:`groups/billing`.
+Ultra is the platform-wide staff role. An Ultra can manage every group, including
+new groups, without a group administrator assignment. Open **All groups**, search
+for an organisation and select its name. The group opens on **Servers**. Use
+**People**, **Appearance** and **Settings** to manage devices, branding and
+administrators. Open **Licencing** for the plan and billing controls.
+See :doc:`groups/billing`.
 
 * **Account Management** lets an Ultra invite a user by email, send a password
   reset link or reset an authenticator and recovery codes. An invitation lasts

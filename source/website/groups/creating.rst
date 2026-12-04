@@ -7,4 +7,5 @@ a group administrator to give you access to the existing group.
 
 An Ultra can choose **New group** in Management, enter a group name and set
 the device registration timeout. This is how long a newly issued code remains
-usable. Once the group exists, open it to add servers and administrators.
+usable. The Ultra can manage the group immediately. Open **Settings** to
+assign regular users as group administrators.

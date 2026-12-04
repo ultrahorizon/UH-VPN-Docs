@@ -1,8 +1,9 @@
 Group administrators
 ====================
 
-Group administrators can manage servers, people, devices and appearance for
-the group. To give another management user access:
+Group administrator assignments give regular users access to a particular
+group. Ultra users already have management access to every group. To give a
+regular user access:
 
 1. Ask the colleague to open their **Profile** and copy their **User ID**.
 2. Open the group in Management and choose **Settings → Add admin**.
@@ -10,7 +11,9 @@ the group. To give another management user access:
    to the colleague when they open Management.
 
 To remove a colleague, use the remove action beside their entry in **Settings**.
-You cannot remove your own entry there. Changing group administrators does not
-create or revoke VPN devices. Handle device access under **People**.
+Regular administrators can remove other administrators. An Ultra can also
+remove their own historical group assignment and continue managing the group.
+On a legacy Free plan, this frees the administrator slot for a regular user.
+Manage device access separately under **People**.
 
 If a colleague needs a management account first, see :doc:`../accounts`.

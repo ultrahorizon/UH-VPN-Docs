@@ -1,13 +1,11 @@
-Deleting Groups
-===============
+Delete a group
+==============
 
-Groups can only be deleted by contacting Ultra Horizon. Simply email our `engineering department`_
-and your request will be actioned.
+Contact Ultra Horizon if your organisation is retiring a group. Deleting a
+group permanently removes its servers, people and device registrations.
+Review the group name and arrange for any users who need continued access to
+enrol in their replacement group first. An Ultra who is also an assigned
+group administrator can delete the group from **Licencing**.
 
-**Deleting a group removes all servers, people and devices. It is a destructive action that
-cannot be undone.**
-
-Any subscriptions tied to a deleted group will immediately cancel and a final bill will be
-taken at the end of the billing period.
-
-.. _engineering department: mailto:engineering@ultra-horizon.com
+To pause connections temporarily for unpaid bills, an Ultra can apply a
+:doc:`billing freeze <billing>` and restore the existing registrations later.

@@ -1,40 +1,18 @@
-Adding Devices
+Enrol a device
 ==============
 
-Adding devices within UH VPN can be done by clicking the "Add New Device" button
-at the bottom of a person's page within a UH VPN group. After clicking, one will then
-be presented with a list of fields to fill in as follows:
+1. In the group, select **People** and open the person who owns the device.
+2. Choose **Add device**, give it a recognisable name and optionally set its
+   expiry date and time in UTC. Leave the expiry blank for a device that stays registered until
+   an administrator revokes it.
+3. Select **Add device** to send a one-time enrolment code to the person's
+   email address. The email uses the organisation logo when configured and
+   the UH VPN logo otherwise.
+4. Ask the recipient to open the :doc:`UH VPN app <../../clients/index>` on
+   that device, add a profile, enter the code and choose a server to connect.
 
-* **Name** : Name for the device in question, e.g. macOS, iOS, Android or Windows.
-* **Expiry Date** : If device expiry is desired, one can specify an expiry date here.
-  If a date is not specified, the device will never expire until manual revocation
-  occurs via deletion.
-* **Expiry Time** : If an expiry date is specified, the time can also be specified
-  to provide an increased granularity with respect to expiry. All times should be entered
-  in 24 hour format and will be taken as GMT.
-
-Upon device submission, the above fields will be validated and submitted. If submission
-succeeds, the person in question will be sent an email containing a one-time-passcode (OTP)
-for entry into a UH VPN client application. Once this code is entered, all relevant configurations
-such as server information, cryptography and app branding information is securely sent to the device.
-Secure dynamic updates will occur automatically for UH VPN clients allowing administrators to change
-server settings, group parameters and more without any impact to end clients, thus simplifying VPN
-deployments hugely.
-
-Once a user has redeemed their OTP code, the OTP field for the device in question on the person's page
-will change from |pending_otp| to |ok_otp|. If redemption fails to occur within the time period
-set by the group's "device registration timeout", the OTP icon will change to |failed_otp| and the device
-will need to be deleted and a new one created.
-
-.. note::
-    If using custom branding on enterprise groups, UH VPN device enrollment emails are custom branded
-    to your specification.
-
-.. |pending_otp| image:: /_static/icons/primitive-dot-orange.svg
-  :alt: Pending OTP
-
-.. |ok_otp| image:: /_static/icons/check_green.svg
-  :alt: Redeemed OTP
-
-.. |failed_otp| image:: /_static/icons/x_red.svg
-  :alt: Failed OTP
+The group registration timeout controls how long the code lasts. Device expiry
+controls how long a redeemed profile can authenticate. Codes are single-use.
+If a code expires or a device needs a fresh registration, remove the affected
+device record and add it again to send a new code. Check the person's email
+address and spam folder if the invitation is missing.

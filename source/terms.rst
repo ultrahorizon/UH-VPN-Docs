@@ -3,14 +3,14 @@ UH VPN Terms of Service
 
 This Terms of Service document (the “**Terms**”) outlines the terms and conditions of use of the secure network services (the “**Services**” or “**Service**”) provided by Ultra Horizon Ltd (“**Ultra Horizon**”). These Terms also govern the use of and access to Ultra Horizon’s content (the “**Content**”), which includes the Ultra Horizon/UH VPN website (the “**Site**”), applications (the “**Apps**”), and any software provided by Ultra Horizon (the “**Software**”).
 
-By agreeing to these Terms, you are also agreeing to the `Privacy Policy`_ (“**Privacy Policy**”).
+By agreeing to these Terms, you are also agreeing to the :doc:`Privacy Policy <privacy>` (“**Privacy Policy**”).
 
 Table of Contents
 #################
 
 * `Acceptance`_
 * `Modification`_
-* `Privacy Policy`_
+* :doc:`Privacy Policy <privacy>`
 * `Acceptable Use Policy`_
 * `Licence`_
 * `Language and Translation of Content`_
@@ -37,7 +37,7 @@ Privacy Policy
 
 Ultra Horizon is committed to your privacy and does not collect browsing history, traffic destination, data content, or DNS queries from users connected to UH VPN. During your registration, we may collect some personal information, such as your name and email address. We only collect information that is necessary for the proper delivery of the Site and Services.
 
-For the sake of clarity and transparency, we have placed all information related to data collection in a separate document known as the `Privacy Policy`_, which is available on the UH VPN documentation hub. Please review the Privacy Policy in its entirety to get a clear understanding of how we handle your data.
+For the sake of clarity and transparency, we have placed all information related to data collection in a separate document known as the :doc:`Privacy Policy <privacy>`, which is available on the UH VPN documentation hub. Please review the Privacy Policy in its entirety to get a clear understanding of how we handle your data.
 
 Acceptable Use Policy
 ~~~~~~~~~~~~~~~~~~~~~
@@ -116,5 +116,3 @@ Choice of Law
 ~~~~~~~~~~~~~
 
 This Agreement shall be governed by and construed in accordance with the laws of the United Kingdom, excluding its rules governing conflicts of law.
-
-.. _Privacy Policy: privacy.html

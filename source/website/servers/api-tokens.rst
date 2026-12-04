@@ -1,28 +1,12 @@
-Obtaining API Tokens
-====================
+Server API tokens
+=================
 
-To use a server defined on the `website`_ with UH VPN Server software it is necessary to obtain an
-API token for the server in question. To do this one needs to click the |key_icon| icon next to the
-appropriate server in the list of servers on the relevant group page. After clicking, one will
-be presented with a modal as shown below:
+In **Servers**, open the server and select **API token**. Copy the new token
+while it is displayed. On later visits only its prefix is visible. Each
+token belongs to a single VPN instance. Put it on the intended Ubuntu host
+as described in :doc:`../../servers/adding-servers`.
 
-.. image:: /_static/website/servers/token.png
-  :width: 400
-  :alt: Token Modal
-
-One simply needs to copy the token (shown in pink) and either follow:
-
-- `UH VPN Setup Script`_ available if using our `Digital Ocean Image`_.
-- `Adding servers`_ instructions in order to link the server software with the UH VPN API
-  if using a vanilla Ubuntu installation.
-
-If a token has been compromised, the "Regenerate" button can be used to create a new token for the
-server in question. **This will instantly revoke the old API token**
-
-.. |key_icon| image:: /_static/icons/key.svg
-  :alt: Key Icon
-
-.. _website: https://uh-vpn.com
-.. _UH VPN Setup Script: ../../simple-setup.html#step-3-configuring-the-droplet
-.. _Digital Ocean Image: https://marketplace.digitalocean.com/apps/uh-vpn
-.. _adding servers: ../../servers/adding-servers.html
+If the token is lost or compromised, select **Regenerate** and confirm. The
+old token stops working immediately. Replace its line in
+``/etc/uh-vpn-server/tokens`` and restart the daemon. Store this token
+privately. Device enrolment codes serve a separate purpose.

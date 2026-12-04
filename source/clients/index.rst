@@ -1,24 +1,25 @@
-***********
-Client Apps
-***********
+Connect with a client app
+=========================
 
-UH VPN client applications are available free of charge for users to download and use with UH VPN
-deployments. One simply needs to download the appropriate application for their operating system,
-enter the one-time-passcode sent in an email and they're all set. Once the OTP code has been entered,
-secure dynamic updates will occur to the UH VPN client application, meaning administrators never need
-to issue manual updates to their end users. Furthermore, this method of deployment removes all risks
-associated with manual VPN profile distribution as all exchanges are handled securely and automatically
-via the UH VPN API.
+1. Ask your group administrator to register your device. Look for the UH VPN
+   email with a one-time enrolment code. Each device needs its own code.
+2. `Get UH VPN <https://uh-vpn.com/#download>`_ for iPhone, iPad, Mac,
+   Android or Windows. Open the app, add a profile, and enter the code. Keep
+   any leading zeroes. If a code has expired or was used on another device,
+   ask your administrator for a replacement.
+3. Select the organisation's profile, choose an available server and connect.
+   Approve the operating system's VPN permission request if prompted.
+4. Open a resource you expect to reach. Disconnect from the app when finished.
 
-This chapter of our documentation is designed specifically to support end users and provide simple
-instructions on how to operate their application and connect to a chosen VPN server to establish
-a secure connection.
+If your organisation's profile turns grey and its server list is empty after a
+refresh, ask your administrator whether the group is frozen. Keep the profile
+so the app can restore its settings when the group is unfrozen.
 
-..  toctree::
-    :maxdepth: 1
+.. toctree::
+   :maxdepth: 1
 
-    android/index
-    ios/index
-    macos/index
-    windows/index
-    linux/index
+   android/index
+   ios/index
+   macos/index
+   windows/index
+   linux/index

@@ -1,8 +1,7 @@
 Adding Profiles
 ===============
 
-Adding VPN profiles within the macOS application is simple. First, one simply needs to click
-the "Manage Profiles" button within the menu bar list:
+Open **Manage Profiles** in the UH VPN menu bar:
 
 .. image:: /_static/clients/macos/menu-bar.png
   :width: 250
@@ -10,7 +9,7 @@ the "Manage Profiles" button within the menu bar list:
 
 .. note::
     If this is the first time a profile has been added, you will be asked to accept Ultra Horizon's
-    `Terms of Service`_ and `Privacy Policy`_.
+    :doc:`Terms of Service <../../terms>` and :doc:`Privacy Policy <../../privacy>`.
 
 The manage profiles window will then appear:
 
@@ -24,9 +23,6 @@ Simply press the "+" button in the bottom left of the window to bring up an OTP 
   :width: 300
   :alt: OTP Prompt
 
-Enter the six digit code which will have been received in an email. Once this is entered,
+Enter the one-time enrolment code which will have been received in an email. Once this is entered,
 the UH VPN profile will then be securely downloaded to the device ready for use and will
 appear in the Manage Profiles window.
-
-.. _Terms of Service: ../../terms.html
-.. _Privacy Policy: ../../privacy.html

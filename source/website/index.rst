@@ -1,31 +1,29 @@
-**************
-VPN Management
-**************
+Management
+==========
 
-The UH VPN `website`_ acts as the command and control centre for all UH VPN deployments.
-UH VPN clients and servers rely on the availability of this site to provide functionality
-such as network authentication, configuration updates and much more. Every time a change is
-made on the website, this change is securely pushed to all relevant UH VPN clients and
-servers. This removes the need for administrators to ship new VPN profiles to clients
-and install new cryptographic keys for servers, instead this can all be done securely,
-quickly and easily through the simple to use web interface without any extra intervention
-required from end-users of the service.
+Sign in to `Management <https://uh-vpn.com/manage>`_ and open a group. Use
+**Switch group** when you administer several organisations. A group contains
+servers and people. Each person can own several devices, each with its own
+enrolment code and credentials.
 
-The overarching structure of the management interface within the website is based around
-the following concept:
+* **Servers** configures the VPN endpoints available to the group's devices.
+* **People** manages VPN users and their devices. Open a person to issue a device
+  code, check expiry, download a profile or revoke a device.
+* **Appearance** controls the group name, registration timeout and, where the
+  licence includes branding, the organisation logo and app colours.
+* **Settings** manages group administrators and shows licence utilisation.
+* **Licencing** is visible to Ultra users. It controls the group plan, limits
+  and billing freezes.
 
-**Groups** of **people** own **devices** which authenticate onto **servers**.
+A management account lets an administrator sign in to the website. Adding a
+person for VPN access does not give them a management account. A group
+administrator can give an existing management account access in **Settings**.
 
-This is the simplest explanation for the inspiration behind the interface structure and
-further explanations for each of these terms is detailed below.
+.. toctree::
+   :maxdepth: 2
 
-..  toctree::
-    :maxdepth: 2
-
-    groups/index
-    servers/index
-    people/index
-    devices/index
-
-
-.. _website: https://uh-vpn.com
+   groups/index
+   servers/index
+   people/index
+   devices/index
+   accounts

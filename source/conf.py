@@ -18,11 +18,12 @@
 # -- Project information -----------------------------------------------------
 
 project = 'UH VPN'
-copyright = '2024, Ultra Horizon Ltd'
+copyright = '2026, Ultra Horizon Ltd'
 author = 'Ultra Horizon Ltd'
 
 # The full version, including alpha/beta/rc tags
-release = '2.0.0'
+release = '3.0.0'
+version = release
 
 
 # -- General configuration ---------------------------------------------------

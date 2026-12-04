@@ -1,38 +1,16 @@
-Group Administrators
+Group administrators
 ====================
 
-UH VPN groups can have more than one administrator. This enables multiple user accounts
-to control all aspects of the group. This setup is particularly suited to environments where
-more than one person is responsible for VPN operations. For example, IT engineers within a
-company.
+Group administrators can manage servers, people, devices and appearance for
+the group. To give another management user access:
 
-To associate or remove an administrator one must first click the |settings_icon| icon next to the appropriate
-group in the `management page`_. After clicking, one is presented with a page displaying group administrators
-and billing information.
+1. Ask the colleague to open their **Profile** and copy their **User ID**.
+2. Open the group in Management and choose **Settings → Add admin**.
+3. Enter their user ID and choose **Add admin**. The group becomes available
+   to the colleague when they open Management.
 
-Associating a new admin
-~~~~~~~~~~~~~~~~~~~~~~~
+To remove a colleague, use the remove action beside their entry in **Settings**.
+You cannot remove your own entry there. Changing group administrators does not
+create or revoke VPN devices. Handle device access under **People**.
 
-To associate a new administrator to the group one must first click the "Associate New Admin" button at the
-base of the list of admins. One is then prompted for a user ID of the admin one wishes to associate. This can
-be found on their `profile`_ page. Once entered, click submit and the new administrator will have access to the
-group in their management page.
-
-Deleting an admin
-~~~~~~~~~~~~~~~~~
-
-It is also possible to remove administrators from a group. To do so, one needs only to click on the
-|delete_icon| icon next to the admin they wish to remove.
-
-.. note::
-    It is not possible to remove oneself from the list of admins, as doing so could potentially
-    leave the group with zero administrators.
-
-.. |settings_icon| image:: /_static/icons/gear.svg
-  :alt: Edit Icon
-
-.. |delete_icon| image:: /_static/icons/trashcan.svg
-  :alt: Edit Icon
-
-.. _management page: https://uh-vpn.com/manage
-.. _profile: https://uh-vpn.com/profile
+If a colleague needs a management account first, see :doc:`../accounts`.

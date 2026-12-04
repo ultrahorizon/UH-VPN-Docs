@@ -1,14 +1,12 @@
-Editing Groups
-==============
+Group appearance
+================
 
-Groups can be edited at any point by clicking the |edit_icon| icon next to the appropriate
-group in the `management page`_. After clicking, one is presented with a page similar to that
-of group creation, except fields are pre-filled.
+Open the group and select **Appearance**. Edit the group name and **Device
+registration timeout** in seconds. The maximum is one week. Save the changes
+before issuing new device codes.
 
-Edit the fields (described in `group creation`_) and then press the submit button to save.
-
-.. |edit_icon| image:: /_static/icons/pencil.svg
-  :alt: Edit Icon
-
-.. _management page: https://uh-vpn.com/manage
-.. _group creation: creating.html
+For a group with branding enabled, select **Use your own logo** and upload a
+PNG, ideally 600 × 150 pixels. Choose the background and accent colours, check
+the preview and select **Save changes**. Device enrolment emails use the
+organisation logo when configured and the UH VPN logo otherwise. Native apps
+receive branding changes when their profiles refresh.

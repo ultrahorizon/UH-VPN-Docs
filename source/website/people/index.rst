@@ -1,18 +1,12 @@
-******
 People
-******
+======
 
-People are managed through the `website`_ and are contained within UH VPN groups. Within UH
-VPN, people are used as a container for devices. This aims to replicate the real world
-structure of people owning devices. This allows for reduced complexity when managing the
-authentication structure of a VPN deployment. Administrators can easily view all devices associated
-to a person and can perform "one touch" revocation for a person and all their associated devices.
+Open **People** in a group to see who has VPN devices. Select a person to see
+their devices. A person's email address receives enrolment codes.
 
-..  toctree::
-    :maxdepth: 1
+.. toctree::
+   :maxdepth: 1
 
-    creating
-    editing
-    deleting
-
-.. _website: https://uh-vpn.com
+   creating
+   editing
+   deleting

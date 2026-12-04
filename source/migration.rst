@@ -1,5 +1,11 @@
+:orphan:
+
 Migration from UH Enterprise/UH VPN Desktop
 ===========================================
+
+.. note::
+   This historical page is retained for reference. See the :doc:`operating guide <index>`
+   for current deployments.
 
 With the introduction of UH VPN, the old "UH Enterprise"/"UH VPN Desktop" apps are
 no longer supported and will no longer receive security and performance updates.

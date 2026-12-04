@@ -1,12 +1,10 @@
-Revoking Devices
-================
+Revoke a device
+===============
 
-UH VPN supports instant device revocation to aid situations where devices need to be revoked prior
-to their expiry date. To do so, administrators simply need to click the |delete_icon| icon next
-to the device in question. Once a device is deleted it cannot be undone and all authentications
-for the device in question will immediately fail. Moreover, dynamic configuration updates for the
-device profile will also fail and the end user will be informed of revocation by their UH VPN
-client application.
+Open **People**, select the owner, then choose **Delete device** beside the
+lost or retired device and confirm. Its credentials can no longer start a new
+VPN session. An existing tunnel may continue until it reconnects or
+reauthenticates. The owner's other devices remain registered.
 
-.. |delete_icon| image:: /_static/icons/trashcan.svg
-  :alt: Delete Icon
+Removing a profile from an app only clears that local copy. Remove the device
+from Management to revoke access.

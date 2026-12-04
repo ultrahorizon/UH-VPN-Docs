@@ -1,34 +1,20 @@
-Security
-========
+Accounts and VPN credentials
+============================
 
-UH VPN utilises the latest standards in networking and cryptography and aims to be fully transparent
-with respect to the protocols used. To that end, the list below itemises all the cryptographic mechanisms
-used for each piece of infrastructure.
+Sign in to Management over HTTPS. In **Profile**, you can enrol an
+authenticator or a passkey and manage recovery codes. Keep recovery codes
+somewhere private that you can reach if an authenticator is lost. Each
+administrator should use an individual account.
 
-Website
-~~~~~~~
+A :doc:`server token <website/servers/api-tokens>` links the Ubuntu service to
+one server in a group. Store it on the host and replace it if disclosed.
+An application's :doc:`enrolment code <website/devices/creating>` is a
+single-use credential for one device. After enrolment the app refreshes its
+profile through the API. Do not share a code or an exported profile between
+people or devices.
 
-* The website mandates HTTPS connections for all pages of the site and requires that TLS 1.2 be used.
-
-API
-~~~
-
-* The API mandates HTTPS connections for all routes and requires that TLS 1.2 be used.
-* Where infrastructure authentication is required (e.g. uh-vpn-server instances), a secret
-  API token is used to provide access to a resource.
-* Device profile synchronisation is handled by a proprietary one-time-code mechanism. A temporal
-  nine digit code is exchanged for a JSON Web Token (JWT) which is signed by the UH VPN API.
-  This JWT is stored within the device's secure enclave. Subsequent profile synchronisations
-  utilise this JWT to gain access to a specific device profile.
-
-VPN Tunnel
-~~~~~~~~~~
-
-The underlying protocol used within UH VPN is OpenVPN. The following security parameters are chosen:
-
-* Each server is generated a unique 4096 bit RSA key signed by the UH VPN CA.
-* AES-256-GCM is used as the data encryption algorithm.
-* ECDHE is used for symmetric key exchange and uses curve secp384r1.
-* TLS version 1.2 is mandated.
-* Symmetric data encryption keys are exchanged and replaced every 30 minutes.
-* Client authentication is handled by the UH VPN API and is performed over HTTPS.
+The VPN server checks device credentials against the API for new logins.
+:doc:`Revoke a lost device <website/devices/deleting>` in Management.
+Removing a person revokes all their devices. A :doc:`billing freeze
+<website/groups/billing>` blocks new logins across the group while retaining
+registrations.

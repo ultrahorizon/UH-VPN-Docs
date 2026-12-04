@@ -1,27 +1,18 @@
 Support
 =======
 
-Questions/Bugs/Features
-~~~~~~~~~~~~~~~~~~~~~~~
+For missing enrolment codes, expiring profiles or access to a particular
+server, contact your group's administrator. For account and billing help,
+contact `Ultra Horizon support <mailto:support@ultra-horizon.com>`_. New
+organisations can `request a quote <https://uh-vpn.com/#quote>`_.
 
-For support with UH VPN please submit a question to our `GitHub issue platform`_. We aim to respond within
-two working days.
+For general questions, bug reports and feature requests, use the
+`public issue tracker <https://github.com/ultrahorizon/UH-VPN-Docs/issues/new/choose>`_.
+Include the platform, app version and what happened. Remove enrolment codes,
+tokens, private keys and device credentials from any attachments.
 
-Sales
-~~~~~
+.. toctree::
+   :maxdepth: 1
 
-If you'd like to get in touch regarding enterprise deployments or custom built VPN technology please contact
-our sales team on +44 (0) 117 200 1107 or email us at sales@ultra-horizon.com.
-
-Terms and Privacy
-~~~~~~~~~~~~~~~~~
-
-Our Terms of Service and Privacy Policy governing the operation of UH VPN can be found below:
-
-..  toctree::
-    :maxdepth: 1
-
-    privacy
-    terms
-
-.. _GitHub issue platform: https://github.com/ultrahorizon/UH-VPN-Docs/issues/new/choose
+   privacy
+   terms

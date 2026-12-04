@@ -1,34 +1,29 @@
-Group Billing
-=============
+Group licencing and billing freezes
+===================================
 
-Billing for UH VPN is handled at a group level and not at a user level. As such administrators of groups
-can easily control how each group is financed. UH VPN holds card details for core licenced groups through its
-payment partner, Stripe. All card details are held securely by Stripe, and billing occurs monthly at a
-rate of £4 +VAT per device used in a monthly period. For example, if a group contains 3 people each with
-2 devices, the bill would be £24 +VAT.
+Open **Settings** in a group to see its licence and the number of people and
+devices in use. Contact Ultra Horizon if the organisation needs a different
+plan or a higher limit.
 
-Group billing is handled in the group settings page which can be accessed by clicking the |settings_icon|
-icon next to the associated group in the `management page`_. Here, one is able to view their billing period,
-card details (shown dynamically in the card image), utilisation rate and pending charges.
+Changing the licence
+--------------------
 
-Updating Card Details
-~~~~~~~~~~~~~~~~~~~~~
+An Ultra opens the group, selects **Licencing**, chooses the plan and edits
+the person and device limits. Leave a limit blank for unlimited use where the
+plan permits it. **Save licence** applies the changes. Lowering a limit keeps
+existing people and devices. New entries are subject to the new limit.
 
-If card details need to be updated. For example, card currently used has expired. This can be accomplished
-by clicking the "Update Card Details" button at the base of the group settings page. One will then be
-presented with a card collection modal. Once card details have been entered and verified, the new card will
-overwrite the old card and billing will continue as normal.
+Handling a billing freeze
+-------------------------
 
-Cancelling Subscription
-~~~~~~~~~~~~~~~~~~~~~~~
+An Ultra can open **Licencing → VPN access → Freeze group for unpaid bills**
+and confirm. The service emails the group's administrators. It refuses new
+VPN authentications and device enrolments. A connected tunnel can remain up
+until its next authentication or disconnection. Enrolled apps show a grey
+theme and an empty server list on their next refresh.
 
-If one wishes to cancel their UH VPN subscription, this can be accomplished by clicking the
-"Cancel Subscription" button at the base of the group settings page. Once cancelled, the group
-will remain on the core licence until the end of the billing cycle; at which point a final bill
-will be taken and the group will transition into a frozen state where VPN operation will cease
-to function.
-
-.. |settings_icon| image:: /_static/icons/gear.svg
-  :alt: Edit Icon
-
-.. _management page: https://uh-vpn.com/manage
+When a freeze notice arrives, contact Ultra Horizon about the outstanding
+payment. An Ultra can remove the billing freeze once payment is confirmed.
+Other suspensions still apply. Devices keep their registrations and can
+refresh their profiles to restore eligible servers and branding. If a notice
+was undelivered, an Ultra can choose **Retry administrator notices**.

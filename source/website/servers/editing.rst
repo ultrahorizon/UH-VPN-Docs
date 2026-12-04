@@ -1,13 +1,9 @@
-Editing Servers
-===============
+Edit a server
+=============
 
-Servers can be edited at any point by clicking the |edit_icon| icon next to the appropriate
-server in the list of servers on the relevant group page. After clicking, one is presented
-with a page similar to that of server creation, except fields are pre-filled.
+Choose **Servers**, open the server and select **Edit**. Update the
+:doc:`connection or network settings <creating>` and choose **Save changes**.
+A changed configuration may restart the VPN instance and disconnect users.
 
-Edit the fields (described in `server creation`_) and then press the submit button to save.
-
-.. |edit_icon| image:: /_static/icons/pencil.svg
-  :alt: Edit Icon
-
-.. _server creation: creating.html
+Check the daemon log on the host after saving. Clients using static exports
+may need a new profile when the server address, keys or settings change.

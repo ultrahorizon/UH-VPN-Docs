@@ -1,5 +1,11 @@
+:orphan:
+
 UH VPN is becoming Enterprise-only
 ==================================
+
+.. note::
+   This historical page is retained for reference. See the :doc:`operating guide <index>`
+   for current deployments.
 
 As of 27th November 2020, UH VPN will no longer be available to new users without
 an Enterprise subscription as we are switching to focus exclusively on our

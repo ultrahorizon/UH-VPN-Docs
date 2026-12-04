@@ -1,21 +1,14 @@
-******
 Groups
-******
+======
 
-Groups represent the top level structure for VPN deployments. They should be named to
-reflect the scenario in which a VPN deployment is being utilised. For example, if one
-is creating a VPN system for a company, one may wish to name the UH VPN group after that
-company.
+A group holds an organisation's servers, people, device registrations, branding
+and licence. Each group's settings and administrators are independent.
 
-Fundamentally, groups are containers for servers, people and devices. They also hold custom
-branding attributes and billing information. Multiple groups are independent from one another
-even if administered through the same user account.
+.. toctree::
+   :maxdepth: 1
 
-..  toctree::
-    :maxdepth: 1
-
-    creating
-    editing
-    deleting
-    admins
-    billing
+   creating
+   editing
+   admins
+   billing
+   deleting

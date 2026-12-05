@@ -1,7 +1,9 @@
 Upgrade UH VPN Server
 =====================
 
-Check the PPA candidate and install the available upgrade on the host:
+If this host predates the OpenVPN APT preference, complete the
+:doc:`PPA setup <installation>` first. Then check the package candidates and
+install the server upgrade.
 
 .. code-block:: bash
 

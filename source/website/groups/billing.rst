@@ -1,29 +1,17 @@
-Group licencing and billing freezes
-===================================
+Group licences and billing
+==========================
 
-Open **Settings** in a group to see its licence and the number of people and
-devices in use. Contact Ultra Horizon if the organisation needs a different
-plan or a higher limit.
+Open **Settings** in your group to see your licence and the number of people
+and devices in use. Contact `Ultra Horizon support <mailto:support@ultra-horizon.com>`_
+if you need to change your plan or increase a limit.
 
-Changing the licence
---------------------
+Billing freezes
+---------------
 
-An Ultra opens the group, selects **Licencing**, chooses the plan and edits
-the person and device limits. Leave a limit blank for unlimited use where the
-plan permits it. **Save licence** applies the changes. Lowering a limit keeps
-existing people and devices. New entries are subject to the new limit.
+If a group is frozen for unpaid bills, its administrators receive an email.
+The service refuses new VPN authentications and device enrolments. A connected
+tunnel can remain up until its next authentication or disconnection. Enrolled
+apps show a grey theme and an empty server list on their next refresh.
 
-Handling a billing freeze
--------------------------
-
-An Ultra can open **Licencing → VPN access → Freeze group for unpaid bills**
-and confirm. The service emails the group's administrators. It refuses new
-VPN authentications and device enrolments. A connected tunnel can remain up
-until its next authentication or disconnection. Enrolled apps show a grey
-theme and an empty server list on their next refresh.
-
-When a freeze notice arrives, contact Ultra Horizon about the outstanding
-payment. An Ultra can remove the billing freeze once payment is confirmed.
-Other suspensions still apply. Devices keep their registrations and can
-refresh their profiles to restore eligible servers and branding. If a notice
-was undelivered, an Ultra can choose **Retry administrator notices**.
+Contact support about the outstanding payment. Devices keep their
+registrations and can refresh their profiles once access resumes.

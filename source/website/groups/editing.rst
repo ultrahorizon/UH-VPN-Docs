@@ -11,6 +11,6 @@ the preview and select **Save changes**. Device enrolment emails use the
 organisation logo when configured and the UH VPN logo otherwise. Native apps
 receive branding changes when their profiles refresh.
 
-Use **Preview server** to see where the globe centres for each server in the
-group. To move a server's marker, :doc:`edit its globe location
-<../servers/editing>`.
+Use **Preview server** to see the selected server’s pin. Selecting a server
+without a location clears the pin. To set or move a pin, :doc:`edit the
+server’s globe location <../servers/editing>`.

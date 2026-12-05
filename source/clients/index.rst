@@ -11,9 +11,9 @@ Connect with a client app
    Approve the operating system's VPN permission request if prompted.
 4. Open a resource you expect to reach. Disconnect from the app when finished.
 
-In apps that support v3 server locations, selecting a server centres the globe
-on its location, even before you connect. Older servers without a saved point
-appear in London.
+In apps that support v3 server locations, selecting a server with a known
+location centres the globe on it, even before you connect. Selecting a server
+without a location clears the previous server pin. You can still connect.
 
 If your organisation's profile turns grey and its server list is empty after a
 refresh, ask your administrator whether the group is frozen. Keep the profile

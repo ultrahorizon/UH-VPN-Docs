@@ -8,10 +8,10 @@ In the group, choose **Servers → Add server**.
 * **Domain or IP address, port and UDP** specify the client-facing endpoint.
   Use an address reachable from the networks where clients will connect.
   Clear **UDP** for a TCP instance.
-* Under **Globe location**, keep **No location** or choose **City**. Scroll the
-  list of cities, largest first, or type to filter it. Filter by country to
-  narrow the list. Apps pin the server at the city you choose. With no
-  location, there is no pin and the globe spins.
+* Under **Globe location**, keep **No location** or choose **City**. The list
+  shows the 100 largest cities first; type a name or filter by country to find
+  others. Apps pin the server at the city you choose. With no location, there
+  is no pin and the globe spins.
 * **Tunnel networks** assign addresses to VPN devices. Choose ranges that do
   not conflict with networks clients must reach. See :doc:`dualstack` for
   routed IPv6.

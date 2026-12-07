@@ -1,8 +1,8 @@
 Edit a server
 =============
 
-Open **Servers** to see each server's **Location**: the city you chose, or
-**No location**.
+Open **Servers** to see each server's **Location**: the city you chose with
+its coordinates, or **No location**.
 
 Open a server and select **Edit**. Under **Globe location**, choose **City**
 and pick a city from the list, or choose **No location** to remove the pin.

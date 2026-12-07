@@ -12,8 +12,8 @@ Connect with a client app
 4. Open a resource you expect to reach. Disconnect from the app when finished.
 
 In apps that support v3 server locations, selecting a server clears the
-previous server pin. If your administrator set a custom point, the app centres
-the globe on it immediately. Otherwise there is no pin and the globe slowly
+previous server pin. If your administrator chose a city, the app centres the
+globe on it immediately. Otherwise there is no pin and the globe slowly
 spins. You can still connect.
 
 If your organisation's profile turns grey and its server list is empty after a

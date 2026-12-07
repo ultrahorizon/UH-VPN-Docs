@@ -13,10 +13,8 @@ Connect with a client app
 
 In apps that support v3 server locations, selecting a server clears the
 previous server pin. If your administrator set a custom point, the app centres
-the globe on it immediately. Otherwise the app resolves the selected server's
-address on your network and looks up that IP's location. If coordinates are
-available, the globe centres on them. If the lookup fails, the globe stays
-unpinned and you can still connect.
+the globe on it immediately. Otherwise there is no pin and the globe slowly
+spins. You can still connect.
 
 If your organisation's profile turns grey and its server list is empty after a
 refresh, ask your administrator whether the group is frozen. Keep the profile

@@ -1,54 +1,64 @@
-Your first Ubuntu deployment
-============================
+Set up your first server
+========================
 
-You need a UH VPN group with administrator access, a supported Ubuntu host,
-and a hostname or IP address your clients can reach. For a new organisation,
-`request a quote <https://uh-vpn.com/#quote>`_.
+From an empty group to a working VPN connection. You need administrator access
+to a group, a supported Ubuntu host and an address your users can reach. New
+organisations can `request a quote <https://uh-vpn.com/#quote>`_.
+
+.. _setup-network:
 
 1. Prepare the network
 ----------------------
 
-Choose the VPN transport and port, for example UDP 443. Allow incoming
-connections to that port in the host and network firewalls. If the machine is
-behind a gateway, forward the port to it. The host must be able to reach
-``https://uh-vpn.com`` to fetch settings and authenticate connections.
-The server can receive configuration notifications on TCP 2802 and also polls
-for changes. Choose a tunnel network that does not overlap the networks your
-users need to reach.
+* Pick a transport and port, for example UDP 443. Open it in the host and
+  network firewalls. Forward it if the host is behind a gateway.
+* Allow outbound HTTPS to ``uh-vpn.com``. The host fetches its settings and
+  checks logins there.
+* Optionally allow inbound TCP 2802 for configuration notifications. Without
+  it, the host still polls for changes.
+* Pick a tunnel network that doesn't overlap networks your users need.
 
-2. Create the server in Management
-----------------------------------
+.. _setup-server:
 
-Open `Management <https://uh-vpn.com/manage>`_, choose your group, then select
-**Servers → Add server**. Enter a recognisable name, the reachable endpoint,
-port and transport, and the tunnel network. Set DNS and routes for your
-network, then select **Create server**. See :doc:`../website/servers/creating`
-for the connection options.
+2. Add the server in Management
+-------------------------------
 
-Open the server and choose **API token**. Copy the new token while it is
-visible. The Ubuntu service uses it to identify this particular VPN instance.
+1. Open `Management <https://uh-vpn.com/manage>`_ and choose your group.
+2. Select **Servers → Add server**. Enter a name, the reachable address, port,
+   transport and tunnel network. See :doc:`../management/servers` for every
+   field.
+3. Select **Create server**.
+4. Choose **API token** and copy the token. It is shown only once.
 
-3. Start the instance
----------------------
+.. _setup-install:
 
-:doc:`Install the Ubuntu package <../servers/installation>`. Add the token
-to the following file, one token per line, and restart the service:
+3. Install and start the server
+-------------------------------
+
+:ref:`Install UH VPN Server <server-install>`, then add the token on its own
+line and restart the service:
 
 .. code-block:: bash
 
    sudoedit /etc/uh-vpn-server/tokens
    sudo systemctl restart uh-vpn-server
-   sudo systemctl status uh-vpn-server
+   sudo tail -n 50 /var/log/uh-vpn-server/daemon.log
 
-Use the :doc:`daemon log <../servers/logging>` to check that the instance
-started. A running management service can host more than one VPN instance.
+The log should show the instance downloading its configuration and starting.
+One host can run several instances, one token per line.
 
-4. Test a connection
---------------------
+.. _setup-people:
 
-In your group, open **People → Add person**, enter the recipient's name and
-email, then open that person and choose **Add device**. On the device, install
-the :doc:`UH VPN app <../clients/index>`, add the profile using the emailed
-code, select the new server and connect. Test a resource the VPN is intended
-to reach. A successful connection alone does not confirm the routes or DNS
-settings for that resource.
+4. Add a person and a device
+----------------------------
+
+1. In the group, select **People → Add person**. Enter their name and email.
+2. Open the person and choose **Add device**. They receive a one-time code by
+   email.
+3. On the device, install the :doc:`UH VPN app <../../clients/index>`, enter
+   the code and connect.
+
+Test a resource the VPN should reach, not just the connection. That confirms
+routes and DNS as well.
+
+Next: :doc:`../management/people` and :doc:`../management/devices`.

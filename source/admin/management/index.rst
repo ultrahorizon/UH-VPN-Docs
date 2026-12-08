@@ -1,27 +1,14 @@
 Management
 ==========
 
-Sign in to `Management <https://uh-vpn.com/manage>`_ and open your group.
-If you administer several groups, use **Switch group** to choose one. A group
-contains servers and people. Each person can own several devices, each with its own enrolment
-code and credentials.
+Sign in to `Management <https://uh-vpn.com/manage>`_ and pick a group. Each
+group has four sections:
 
-* **Servers** configures the VPN endpoints available to the group's devices.
-* **People** manages VPN users and their devices. Open a person to issue a device
-  code, check expiry, download a profile or revoke a device.
-* **Appearance** controls the group name, registration timeout and, where the
-  licence includes branding, the organisation logo and app colours.
-* **Settings** manages group administrators and shows licence utilisation.
+* :doc:`Servers <servers>`: the VPN servers devices can connect to.
+* :doc:`People <people>`: who uses the VPN, and their :doc:`devices <devices>`.
+* **Appearance**: the :doc:`group's name, code timeout and branding <groups>`.
+* **Settings**: :ref:`administrators <group-admins>` and the
+  :ref:`licence <group-licence>`.
 
-A management account lets an administrator sign in to the website. Adding a
-person for VPN access does not give them a management account. A group
-administrator can give an existing management account access in **Settings**.
-
-.. toctree::
-   :maxdepth: 2
-
-   groups/index
-   servers/index
-   people/index
-   devices/index
-   accounts
+Administrators and VPN users are separate. An administrator needs a
+:doc:`UH VPN account <accounts>`; a person only needs a device.

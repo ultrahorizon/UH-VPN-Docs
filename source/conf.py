@@ -32,7 +32,44 @@ version = release
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = [
+    'sphinx_reredirects',
 ]
+
+# Old URLs of merged admin pages (sphinx-reredirects; targets are relative to the old page)
+redirects = {
+    'setup-guides/index': '../admin/index.html',
+    'setup-guides/aws': '../admin/setup/cloud.html#amazon-ec2',
+    'setup-guides/digital-ocean/index': '../../admin/setup/cloud.html#digitalocean',
+    'setup-guides/digital-ocean/private-network': '../../admin/setup/cloud.html#reach-a-private-network',
+    'website/groups/index': '../../admin/management/groups.html',
+    'website/groups/creating': '../../admin/management/groups.html#get-a-group',
+    'website/groups/editing': '../../admin/management/groups.html#name-timeout-and-branding',
+    'website/groups/admins': '../../admin/management/groups.html#administrators',
+    'website/groups/billing': '../../admin/management/groups.html#licence-and-limits',
+    'website/groups/deleting': '../../admin/management/groups.html#delete-a-group',
+    'website/people/index': '../../admin/management/people.html',
+    'website/people/creating': '../../admin/management/people.html#add-a-person',
+    'website/people/editing': '../../admin/management/people.html#edit-a-person',
+    'website/people/deleting': '../../admin/management/people.html#remove-a-person',
+    'website/devices/index': '../../admin/management/devices.html',
+    'website/devices/creating': '../../admin/management/devices.html#add-a-device',
+    'website/devices/deleting': '../../admin/management/devices.html#delete-a-device',
+    'website/devices/export': '../../admin/management/devices.html#download-an-openvpn-profile',
+    'website/servers/index': '../../admin/management/servers.html',
+    'website/servers/creating': '../../admin/management/servers.html#add-a-server',
+    'website/servers/api-tokens': '../../admin/management/servers.html#api-token',
+    'website/servers/editing': '../../admin/management/servers.html#edit-a-server',
+    'website/servers/deleting': '../../admin/management/servers.html#delete-a-server',
+    'website/servers/split-routing': '../../admin/management/network.html#split-routing',
+    'website/servers/dualstack': '../../admin/management/network.html#routed-ipv6',
+    'website/servers/inter-client': '../../admin/management/network.html#block-traffic-between-devices',
+    'website/servers/custom-crypto': '../../admin/management/network.html#custom-cryptography',
+    'servers/installation': '../admin/servers/index.html#install',
+    'servers/adding-servers': '../admin/servers/index.html#add-or-remove-an-instance',
+    'servers/removing-servers': '../admin/servers/index.html#add-or-remove-an-instance',
+    'servers/upgrading': '../admin/servers/index.html#upgrade',
+    'servers/logging': '../admin/servers/index.html#check-logs',
+}
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']

@@ -1,20 +1,28 @@
-Accounts and VPN credentials
-============================
+Security
+========
 
-Sign in to Management over HTTPS. In **Profile**, you can enrol an
-authenticator or a passkey and manage recovery codes. Keep recovery codes
-somewhere private that you can reach if an authenticator is lost. Each
-administrator should use an individual account.
+What each credential does and how to revoke it.
 
-A :doc:`server token <website/servers/api-tokens>` links the Ubuntu service to
-one server in a group. Store it on the host and replace it if disclosed.
-An application's :doc:`enrolment code <website/devices/creating>` is a
-single-use credential for one device. After enrolment the app refreshes its
-profile through the API. Do not share a code or an exported profile between
-people or devices.
+**Management account**
+   Protect it with :doc:`MFA or a passkey <management/accounts>` and keep
+   recovery codes private. Each administrator should have their own account.
 
-The VPN server checks device credentials against the API for new logins.
-:doc:`Revoke a lost device <website/devices/deleting>` in Management.
-Removing a person revokes all their devices. A :doc:`billing freeze
-<website/groups/billing>` blocks new logins across the group while retaining
-registrations.
+**Server token**
+   Links one host to one server. Keep it on the host only.
+   :ref:`Regenerate it <server-token>` if it is exposed.
+
+**Enrolment code**
+   Single use, for one device, and expires after the group's registration
+   timeout. Once enrolled, the app refreshes its profile with UH VPN.
+
+**Exported profile**
+   Contains the device's credentials. Send it privately and never share it
+   between people or devices.
+
+The VPN server checks every new login with UH VPN, so revoking takes effect
+at the next login:
+
+* :ref:`Delete a lost device <device-revoke>`.
+* :doc:`Remove a person <management/people>` to revoke all their devices.
+* A :ref:`frozen group <group-freeze>` refuses all new logins but keeps
+  registrations.

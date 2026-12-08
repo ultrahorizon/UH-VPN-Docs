@@ -14,7 +14,7 @@ Add a device
 2. Enter a name for the device, for example "iPhone".
 3. Optionally set an expiry date and time (UTC). Leave it blank for no expiry.
 4. Select **Add device**. The person receives a one-time code by email.
-5. They enter the code in the :doc:`UH VPN app <../../clients/index>`.
+5. They enter the code in the :doc:`UH VPN app <../../user/index>`.
 
 The code is single use and lasts for the group's
 :doc:`registration timeout <groups>`. If it expires, delete the device and add

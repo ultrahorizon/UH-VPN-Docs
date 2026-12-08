@@ -55,7 +55,7 @@ One host can run several instances, one token per line.
 1. In the group, select **People → Add person**. Enter their name and email.
 2. Open the person and choose **Add device**. They receive a one-time code by
    email.
-3. On the device, install the :doc:`UH VPN app <../../clients/index>`, enter
+3. On the device, install the :doc:`UH VPN app <../../user/index>`, enter
    the code and connect.
 
 Test a resource the VPN should reach, not just the connection. That confirms

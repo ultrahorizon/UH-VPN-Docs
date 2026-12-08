@@ -115,6 +115,18 @@ def _new_docname(old):
 redirects = {old: _redirect(old, _new_docname(old)) for old in _OLD_DOCS}
 redirects['security'] = _redirect('security', 'admin/security')
 # Pages renamed within user/ or admin/ go here, e.g. redirects['clients/ios/network'] = _redirect(...)
+redirects.update({
+    'clients/android/adding-profile': '../../user/android/index.html#add-a-profile',
+    'clients/android/deleting-profile': '../../user/android/index.html#remove-a-profile',
+    'clients/android/network': '../../user/android/index.html#connect',
+    'clients/ios/adding-profile': '../../user/ios/index.html#add-a-profile',
+    'clients/ios/deleting-profile': '../../user/ios/index.html#remove-a-profile',
+    'clients/ios/network': '../../user/ios/index.html#connect',
+    'clients/macos/adding-profile': '../../user/macos/index.html#add-a-profile',
+    'clients/macos/deleting-profile': '../../user/macos/index.html#remove-a-profile',
+    'clients/macos/network': '../../user/macos/index.html#connect',
+    'clients/windows/installation': '../../user/windows/index.html',
+})
 
 # A redirect would overwrite a page that hasn't moved yet
 redirects = {old: new for old, new in redirects.items() if not os.path.exists(f'{old}.rst')}

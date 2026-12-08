@@ -20,9 +20,10 @@ server**.
    **UDP** on unless you need TCP.
 
 **Globe location**
-   **Automatic** shows an estimate from the server's address. Each app locates
-   the server itself, so its pin can differ. Choose **Custom point** and search
-   for a city, or enter coordinates, to set the pin for every app.
+   Keep **No location** or choose **City**. The list shows the 100 largest
+   cities first; type a name or filter by country to find others. When you
+   connect, apps turn the globe to the city. With no location there is no pin
+   and, while connected, the globe slowly spins.
 
 **Network**
    **IPv4 tunnel network** and **IPv6 tunnel network** hand out device
@@ -51,7 +52,9 @@ working at once. :ref:`Replace it on the host <server-instances>`.
 Edit a server
 -------------
 
-Open the server and choose **Edit**, then **Save changes**. Connection and
+The **Servers** list shows each server's city, or **No location**. Open the
+server and choose **Edit**, then **Save changes**. Apps pick up a new globe
+location when their profiles refresh. Connection and
 network changes can restart the instance and disconnect users. Check the
 :ref:`daemon log <server-logs>` afterwards. :ref:`Exported profiles
 <device-export>` may need downloading again.

@@ -1,9 +1,9 @@
 Administrator guide
 ===================
 
-For group administrators who run UH VPN for an organisation. You manage the
-group in `Management <https://uh-vpn.com/manage>`_ and run the VPN servers on
-your own Ubuntu hosts.
+For group administrators with a `Management <https://uh-vpn.com/manage>`_
+account. You manage your group there and run its VPN servers on your own
+Ubuntu hosts.
 
 Getting started
 ---------------

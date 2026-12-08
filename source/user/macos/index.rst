@@ -21,10 +21,6 @@ Add a profile
 2. Click **+** at the bottom left.
 3. Enter the code from your email.
 
-.. image:: /_static/clients/macos/otp-prompt.png
-  :width: 300
-  :alt: Code prompt on Mac
-
 Connect
 -------
 
@@ -34,10 +30,6 @@ Connect
 
 Click **Disconnect** to stop. You can pick another profile or server while
 connected; UH VPN reconnects to it.
-
-.. image:: /_static/clients/macos/server-selection.png
-  :width: 350
-  :alt: Choosing a server from the menu bar
 
 Remove a profile
 ----------------

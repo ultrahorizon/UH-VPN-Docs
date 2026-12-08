@@ -492,75 +492,151 @@ code, kbd, pre, samp, .rst-content code, .rst-content tt, .rst-content pre {
   color: var(--uh-text);
 }
 
-/* Splash: pick the user or administrator guide */
-.rst-content:has(.uh-splash) > div[aria-label="Page navigation"] {
+/* Splash: no sidebar, centred, pick the user or administrator guide */
+body:has(.uh-splash) .wy-nav-side, body:has(.uh-splash) .uh-menu-toggle,
+.rst-content:has(.uh-splash) > div[role="navigation"], .rst-content:has(.uh-splash) > div[aria-label="Page navigation"] {
   display: none;
 }
 
-.rst-content .uh-splash {
-  margin-top: 1.5rem;
+body:has(.uh-splash) .wy-nav-content-wrap {
+  margin-left: 0;
+}
+
+body:has(.uh-splash) .wy-nav-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: 4.5rem;
+}
+
+.rst-content:has(.uh-splash) h1 {
+  font-size: 2.75rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.rst-content .uh-splash-lead {
+  text-align: center;
+  color: var(--uh-sub);
+  font-size: 1.15rem;
+  margin-bottom: 3rem;
 }
 
 .uh-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .uh-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  padding: 1.75rem;
+  padding: 2rem;
   background-color: var(--uh-card);
   border: 1px solid var(--uh-line);
   border-radius: var(--uh-radius);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .uh-card:hover, .uh-card:focus-within {
-  border-color: var(--uh-accent);
-  transform: translateY(-2px);
+  border-color: rgba(255, 190, 122, 0.5);
 }
 
 .rst-content .uh-card p {
   color: var(--uh-sub);
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.rst-content .uh-card p.uh-card-eyebrow {
+  font-family: var(--uh-font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--uh-accent);
+  margin-bottom: 0.5rem;
 }
 
 .rst-content .uh-card p.uh-card-title {
   font-family: var(--uh-font-heading);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   line-height: 1.2;
   color: var(--uh-text);
   margin-bottom: 0.75rem;
 }
 
-.rst-content .uh-card p:last-child {
-  margin: auto 0 0;
-  font-weight: 600;
+/* Quick links as chips */
+.rst-content .uh-card ul.uh-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
 }
 
-.rst-content .uh-card p:last-child a::after {
+.rst-content .uh-card ul.uh-card-links li {
+  list-style: none;
+  margin: 0;
+}
+
+.rst-content .uh-card ul.uh-card-links a {
+  display: block;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--uh-text);
+  background-color: var(--uh-chip);
+  border: 1px solid var(--uh-line);
+  border-radius: 999px;
+}
+
+.rst-content .uh-card ul.uh-card-links a:hover {
+  border-color: var(--uh-accent);
+  color: var(--uh-accent);
+}
+
+.rst-content .uh-card p.uh-card-cta {
+  margin: auto 0 0;
+}
+
+.rst-content .uh-card p.uh-card-cta a {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  color: var(--uh-on-accent);
+  background-color: var(--uh-accent);
+  border-radius: var(--uh-radius-sm);
+}
+
+.rst-content .uh-card p.uh-card-cta a:hover {
+  background-color: #FFCB94;
+}
+
+.rst-content .uh-card p.uh-card-cta a::after {
   content: " \2192";
 }
 
-/* The whole card is the link */
-.rst-content .uh-card p:last-child a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
+.uh-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.uh-tile {
+  padding: 1.1rem 1.25rem;
+  background-color: rgba(20, 27, 63, 0.6);
+  border: 1px solid var(--uh-line);
   border-radius: var(--uh-radius);
 }
 
-.rst-content .uh-card a:focus-visible {
-  outline: none;
+.rst-content .uh-tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--uh-sub);
 }
 
-.rst-content .uh-splash-help {
-  margin-top: 2rem;
-  color: var(--uh-sub);
-  font-size: 0.9rem;
+.rst-content .uh-tile p.uh-tile-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
 }
 
 .wy-menu-vertical p.caption a.uh-guide-title {
@@ -575,9 +651,23 @@ code, kbd, pre, samp, .rst-content code, .rst-content tt, .rst-content pre {
   color: var(--uh-accent-hover);
 }
 
+@media screen and (max-width: 991.98px) {
+  .uh-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media screen and (max-width: 768px) {
-  .uh-cards {
+  .uh-cards, .uh-tiles {
     grid-template-columns: 1fr;
+  }
+
+  body:has(.uh-splash) .wy-nav-content {
+    padding-top: 2rem;
+  }
+
+  .rst-content:has(.uh-splash) h1 {
+    font-size: 2rem;
   }
 
   .uh-navbar {

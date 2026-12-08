@@ -27,7 +27,7 @@ Something wrong?
 See :doc:`troubleshooting`. If that doesn't help, contact your group
 administrator. They manage your access, servers and codes.
 
-Setting up UH VPN for others? See the :doc:`administrator guide </admin/index>`.
+Have a Management account? See the :doc:`administrator guide </admin/index>`.
 
 .. toctree::
    :hidden:

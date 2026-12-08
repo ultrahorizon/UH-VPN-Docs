@@ -32,16 +32,8 @@ Connect
 
 Tap **Disconnect** to stop.
 
-.. image:: /_static/clients/android/main-screen.png
-  :width: 250
-  :alt: UH VPN main screen on Android
-
 Remove a profile
 ----------------
 
 In **Manage Profiles**, swipe the profile left. Tap **Undo** straight away if
 you removed the wrong one. Once removed, you need a new code to add it again.
-
-.. image:: /_static/clients/android/profile-deleted.png
-  :width: 300
-  :alt: Swiping a profile left to remove it

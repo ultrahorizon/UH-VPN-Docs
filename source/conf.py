@@ -55,6 +55,14 @@ html_theme = 'sphinx_rtd_theme'
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+# Match uh-vpn.com: dark theme, website navbar and footer (see _templates)
+html_css_files = ['css/uhvpn.css']
+pygments_style = 'github-dark'
+html_theme_options = {
+    'display_version': False,
+    'prev_next_buttons_location': 'bottom',
+}
+
 # Don't show created using sphinx
 html_show_sphinx = False
 

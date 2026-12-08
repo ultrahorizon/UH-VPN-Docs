@@ -1,0 +1,28 @@
+<footer>
+  {%- if next or prev %}
+    <div class="rst-footer-buttons" role="navigation" aria-label="{{ _('Footer') }}">
+      {%- if prev %}
+        <a href="{{ prev.link|e }}" class="btn btn-neutral float-left" title="{{ prev.title|striptags|e }}" accesskey="p" rel="prev"><span class="fa fa-arrow-left" aria-hidden="true"></span> {{ prev.title|striptags|e }}</a>
+      {%- endif %}
+      {%- if next %}
+        <a href="{{ next.link|e }}" class="btn btn-neutral float-right" title="{{ next.title|striptags|e }}" accesskey="n" rel="next">{{ next.title|striptags|e }} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+      {%- endif %}
+    </div>
+  {%- endif %}
+
+  {# Same links and emblem as the website footer #}
+  <div class="uh-footer" role="contentinfo">
+    <div class="uh-footer-brand">
+      <a href="https://ultra-horizon.com/" target="_blank" rel="noopener">
+        <img src="{{ pathto('_static/brand/uh-white-emblem.svg', 1) }}" alt="Ultra Horizon Ltd" class="uh-footer-emblem">
+      </a>
+      <span>&copy; 2019-{{ copyright[:4] }} Ultra Horizon Ltd<br>All rights reserved.</span>
+    </div>
+    <ul class="uh-footer-links">
+      <li><a href="https://uh-vpn.com/about">About</a></li>
+      <li><a href="{{ pathto('support') }}">Support</a></li>
+      <li><a href="{{ pathto('privacy') }}">Privacy Policy</a></li>
+      <li><a href="{{ pathto('terms') }}">Terms of Service</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+{% extends "!layout.html" %}
+
+{% block extrahead %}
+  <meta name="theme-color" content="#060918">
+  <link rel="preload" href="{{ pathto('_static/fonts/Inter-Regular.ttf', 1) }}" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{{ pathto('_static/fonts/SairaSemiCondensed-Bold.ttf', 1) }}" as="font" type="font/ttf" crossorigin>
+{% endblock %}
+
+{# The website's logged-out navbar, with Documentation as the current page #}
+{% block extrabody %}
+  <nav class="uh-navbar" aria-label="UH VPN">
+    <button class="uh-menu-toggle" type="button" data-toggle="wy-nav-top" aria-label="Toggle navigation"><span class="fa fa-bars"></span></button>
+    <a class="uh-navbar-brand" href="https://uh-vpn.com/">
+      <img src="{{ pathto('_static/brand/uhvpn-logo-on-dark.svg', 1) }}" alt="UH VPN" width="107" height="32">
+    </a>
+    <ul class="uh-navbar-links">
+      <li><a href="https://uh-vpn.com/about">About</a></li>
+      <li><a class="active" href="{{ pathto(root_doc) }}">Documentation</a></li>
+    </ul>
+  </nav>
+{% endblock %}
+
+{% block sidebartitle %}
+  {%- include "searchbox.html" %}
+{% endblock %}

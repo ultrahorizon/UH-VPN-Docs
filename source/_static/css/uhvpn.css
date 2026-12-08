@@ -1,0 +1,530 @@
+/* Re-skins sphinx_rtd_theme to match uh-vpn.com: tokens, fonts, navbar and footer follow the website's theme.css */
+
+@font-face {
+  font-family: "Saira Semi Condensed";
+  src: url("../fonts/SairaSemiCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter-SemiBold.ttf") format("truetype");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/IBMPlexMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --uh-ground: #060918;
+  --uh-sky: #0D1437;
+  --uh-card: #141B3F;
+  --uh-chip: rgba(255, 255, 255, 0.07);
+  --uh-row-sel: rgba(255, 255, 255, 0.07);
+  --uh-text: #F5F6FA;
+  --uh-sub: #A8ADC7;
+  --uh-accent: #FFBE7A;
+  --uh-accent-hover: #FFD7AD;
+  --uh-on-accent: #060918;
+  --uh-danger: #FF9A9A;
+  --uh-warn: #FFD666;
+  --uh-success: #84F0C6;
+  --uh-dot: rgba(255, 255, 255, 0.08);
+  --uh-line: rgba(255, 255, 255, 0.12);
+  --uh-radius: 12px;
+  --uh-radius-sm: 8px;
+  --uh-font-heading: "Saira Semi Condensed", "Inter", system-ui, sans-serif;
+  --uh-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --uh-font-mono: "IBM Plex Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --uh-navbar-h: 64px;
+  --uh-side-w: 300px;
+}
+
+/* Page */
+html {
+  background-color: var(--uh-ground);
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--uh-navbar-h) + 0.5rem);
+}
+
+html {
+  background-image: radial-gradient(var(--uh-dot) 1px, transparent 1px),
+  linear-gradient(180deg, var(--uh-ground) 0%, var(--uh-sky) 100%);
+  background-size: 22px 22px, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* The page background is on html: RTD makes body a scroll container, which cuts a fixed background short */
+body, .wy-body-for-nav {
+  font-family: var(--uh-font-body);
+  color: var(--uh-text);
+  background: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wy-nav-content-wrap, .wy-nav-content {
+  background: transparent;
+}
+
+.wy-nav-content {
+  max-width: 880px;
+}
+
+h1, h2, h3, h4, .rst-content .toctree-wrapper > p.caption, legend {
+  font-family: var(--uh-font-heading);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--uh-text);
+}
+
+h5, h6 {
+  font-family: var(--uh-font-body);
+  font-weight: 600;
+  color: var(--uh-text);
+}
+
+p, li, dd, dt, td, th, .rst-content dl {
+  line-height: 1.65;
+}
+
+a, a:visited {
+  color: var(--uh-accent);
+}
+
+a:hover {
+  color: var(--uh-accent-hover);
+}
+
+hr {
+  border-top-color: var(--uh-line);
+}
+
+::selection {
+  background: var(--uh-accent);
+  color: var(--uh-on-accent);
+}
+
+/* Navbar, as on the website */
+.uh-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  height: var(--uh-navbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  background-color: rgba(6, 9, 24, 0.72);
+  border-bottom: 1px solid var(--uh-line);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+.uh-menu-toggle {
+  display: none;
+  margin-right: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  background: transparent;
+  border: 1px solid var(--uh-line);
+  border-radius: var(--uh-radius-sm);
+  color: var(--uh-text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.uh-navbar-brand {
+  margin-right: auto;
+}
+
+.uh-navbar-brand img {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.uh-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uh-navbar-links a, .uh-navbar-links a:visited {
+  display: block;
+  color: var(--uh-sub);
+  font-weight: 500;
+  border-radius: var(--uh-radius-sm);
+  padding: 0.4rem 0.8rem;
+}
+
+.uh-navbar-links a:hover, .uh-navbar-links a:focus, .uh-navbar-links a.active {
+  color: var(--uh-text);
+  background-color: var(--uh-chip);
+}
+
+
+.wy-grid-for-nav {
+  padding-top: var(--uh-navbar-h);
+}
+
+/* Sidebar sits under the navbar */
+.wy-nav-side {
+  top: var(--uh-navbar-h);
+  min-height: 0;
+  background: rgba(6, 9, 24, 0.6);
+  border-right: 1px solid var(--uh-line);
+}
+
+.wy-side-scroll {
+  height: 100%;
+}
+
+.wy-side-nav-search {
+  background: transparent;
+  padding: 1.25rem 1rem 0.75rem;
+  margin-bottom: 0;
+}
+
+.wy-side-nav-search input[type=text] {
+  font-family: var(--uh-font-body);
+  background-color: var(--uh-chip);
+  border: 1px solid var(--uh-line);
+  border-radius: var(--uh-radius-sm);
+  color: var(--uh-text);
+  box-shadow: none;
+  padding: 0.5rem 0.75rem;
+}
+
+.wy-side-nav-search input[type=text]::placeholder {
+  color: var(--uh-sub);
+}
+
+.wy-side-nav-search input[type=text]:focus {
+  border-color: var(--uh-accent);
+  box-shadow: 0 0 0 0.2rem rgba(255, 190, 122, 0.25);
+  outline: none;
+}
+
+.wy-menu-vertical {
+  padding: 0 0.75rem 2rem;
+}
+
+.wy-menu-vertical p.caption {
+  font-family: var(--uh-font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--uh-accent);
+  padding: 0 0.75rem;
+  margin: 1.25rem 0 0.25rem;
+}
+
+.wy-menu-vertical a, .wy-menu-vertical li.current a, .wy-menu-vertical li.toctree-l2.current > a,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a, .wy-menu-vertical li.toctree-l3.current > a,
+.wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a {
+  color: var(--uh-sub);
+  background: transparent;
+  border: none;
+  border-radius: var(--uh-radius-sm);
+  font-size: 0.9rem;
+}
+
+.wy-menu-vertical li.current, .wy-menu-vertical li.toctree-l2.current, .wy-menu-vertical li.toctree-l3.current {
+  background: transparent;
+}
+
+.wy-menu-vertical a:hover, .wy-menu-vertical li.current a:hover, .wy-menu-vertical li.current > a,
+.wy-menu-vertical li.on a {
+  color: var(--uh-text);
+  background-color: var(--uh-chip);
+}
+
+.wy-menu-vertical li.current > a, .wy-menu-vertical li.on a, .wy-menu-vertical li.toctree-l1.current > a {
+  font-weight: 600;
+  border: none;
+}
+
+/* The page being read */
+.wy-menu-vertical li.current > a.current, .wy-menu-vertical a.current {
+  color: var(--uh-accent);
+  background-color: var(--uh-row-sel);
+}
+
+.wy-menu-vertical li > a button.toctree-expand, .wy-menu-vertical li.current > a button.toctree-expand {
+  color: var(--uh-sub);
+}
+
+/* Mobile bar that opens the sidebar */
+.wy-nav-top {
+  background: rgba(6, 9, 24, 0.72);
+  border-bottom: 1px solid var(--uh-line);
+  font-family: var(--uh-font-heading);
+}
+
+.wy-nav-top a, .wy-nav-top i {
+  color: var(--uh-text);
+}
+
+/* Breadcrumbs */
+.wy-breadcrumbs li, .wy-breadcrumbs a {
+  color: var(--uh-sub);
+}
+
+.wy-breadcrumbs-aside a {
+  color: var(--uh-sub);
+}
+
+.rst-content hr, .wy-nav-content hr {
+  border-top-color: var(--uh-line);
+}
+
+/* Inline code and code blocks */
+code, kbd, pre, samp, .rst-content code, .rst-content tt, .rst-content pre {
+  font-family: var(--uh-font-mono);
+}
+
+.rst-content code.literal, .rst-content tt.literal {
+  color: var(--uh-accent);
+  background: var(--uh-chip);
+  border: 1px solid var(--uh-line);
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 85%;
+}
+
+.rst-content div[class^=highlight], .rst-content pre.literal-block {
+  background: var(--uh-card);
+  border: 1px solid var(--uh-line);
+  border-radius: var(--uh-radius-sm);
+}
+
+.rst-content div[class^=highlight] pre, .rst-content pre.literal-block {
+  color: var(--uh-text);
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Admonitions: cards with a coloured title, like the website's notices */
+.rst-content .admonition, .rst-content .note, .rst-content .tip, .rst-content .hint, .rst-content .important,
+.rst-content .warning, .rst-content .caution, .rst-content .attention, .rst-content .danger, .rst-content .error,
+.rst-content .seealso {
+  background: var(--uh-card);
+  border: 1px solid var(--uh-line);
+  border-left: 3px solid var(--uh-accent);
+  border-radius: var(--uh-radius-sm);
+  color: var(--uh-text);
+}
+
+.rst-content .admonition, .rst-content .note, .rst-content .tip, .rst-content .warning {
+  padding: 0.75rem 1rem;
+}
+
+.rst-content .admonition-title, .rst-content .note .admonition-title, .rst-content .tip .admonition-title,
+.rst-content .hint .admonition-title, .rst-content .important .admonition-title,
+.rst-content .seealso .admonition-title, .rst-content .warning .admonition-title,
+.rst-content .caution .admonition-title, .rst-content .attention .admonition-title,
+.rst-content .danger .admonition-title, .rst-content .error .admonition-title {
+  background: transparent;
+  color: var(--uh-accent);
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.rst-content .tip, .rst-content .hint {
+  border-left-color: var(--uh-success);
+}
+
+.rst-content .tip .admonition-title, .rst-content .hint .admonition-title {
+  color: var(--uh-success);
+}
+
+.rst-content .warning, .rst-content .caution, .rst-content .attention {
+  border-left-color: var(--uh-warn);
+}
+
+.rst-content .warning .admonition-title, .rst-content .caution .admonition-title,
+.rst-content .attention .admonition-title {
+  color: var(--uh-warn);
+}
+
+.rst-content .danger, .rst-content .error {
+  border-left-color: var(--uh-danger);
+}
+
+.rst-content .danger .admonition-title, .rst-content .error .admonition-title {
+  color: var(--uh-danger);
+}
+
+/* Tables */
+.rst-content table.docutils, .wy-table-bordered-all {
+  border: 1px solid var(--uh-line);
+}
+
+.rst-content table.docutils td, .rst-content table.docutils th, .wy-table-bordered-all td {
+  border-color: var(--uh-line);
+  background-color: transparent !important;
+  color: var(--uh-text);
+}
+
+.rst-content table.docutils thead th {
+  background-color: var(--uh-chip) !important;
+  color: var(--uh-sub);
+  font-weight: 600;
+}
+
+.rst-content table.docutils tbody tr:nth-child(2n-1) td {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Screenshots and figures */
+.rst-content img {
+  border-radius: var(--uh-radius-sm);
+}
+
+.rst-content .figure .caption, .rst-content figcaption {
+  color: var(--uh-sub);
+}
+
+.rst-content .headerlink {
+  color: var(--uh-sub);
+}
+
+/* Previous and next */
+.btn, .btn-neutral, .btn-neutral:visited {
+  font-family: var(--uh-font-body);
+  font-weight: 600;
+  background-color: var(--uh-chip) !important;
+  border: 1px solid var(--uh-line);
+  border-radius: var(--uh-radius-sm);
+  color: var(--uh-text) !important;
+  box-shadow: none;
+}
+
+.btn-neutral:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Search results */
+.rst-content #search-results .context {
+  color: var(--uh-sub);
+}
+
+.rst-content #search-results > ul > li, .rst-content #search-results .search-summary {
+  border-color: var(--uh-line);
+}
+
+.highlighted {
+  background: rgba(255, 190, 122, 0.25);
+  color: var(--uh-text);
+}
+
+/* Footer, as on the website */
+.uh-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--uh-line);
+  font-size: 0.85rem;
+  color: var(--uh-sub);
+}
+
+.uh-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.4;
+}
+
+.rst-content .uh-footer-emblem {
+  height: 36px;
+  width: 36px;
+  border-radius: 0;
+}
+
+.uh-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0 !important;
+  padding: 0;
+  list-style: none;
+}
+
+.uh-footer-links li {
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+.uh-footer a, .uh-footer a:visited {
+  color: var(--uh-sub);
+}
+
+.uh-footer a:hover {
+  color: var(--uh-text);
+}
+
+@media screen and (max-width: 768px) {
+  .uh-navbar {
+    padding: 0 1rem;
+  }
+
+  .uh-menu-toggle {
+    display: block;
+  }
+
+  .uh-navbar-links li:first-child {
+    display: none;
+  }
+
+  /* The navbar's menu button replaces RTD's mobile bar */
+  .wy-nav-top {
+    display: none !important;
+  }
+
+  .wy-nav-content-wrap {
+    background: transparent;
+  }
+
+  .wy-nav-content-wrap.shift {
+    background: var(--uh-ground);
+  }
+}
+
+@media print {
+  .uh-navbar {
+    display: none;
+  }
+
+  .wy-grid-for-nav {
+    padding-top: 0;
+  }
+}

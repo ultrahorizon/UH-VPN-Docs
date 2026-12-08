@@ -32,7 +32,22 @@ version = release
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = [
+    'sphinx_reredirects',
 ]
+
+# Old URLs of moved or merged pages, relative to the old page
+redirects = {
+    'clients/android/adding-profile': '../../user/android/index.html#add-a-profile',
+    'clients/android/deleting-profile': '../../user/android/index.html#remove-a-profile',
+    'clients/android/network': '../../user/android/index.html#connect',
+    'clients/ios/adding-profile': '../../user/ios/index.html#add-a-profile',
+    'clients/ios/deleting-profile': '../../user/ios/index.html#remove-a-profile',
+    'clients/ios/network': '../../user/ios/index.html#connect',
+    'clients/macos/adding-profile': '../../user/macos/index.html#add-a-profile',
+    'clients/macos/deleting-profile': '../../user/macos/index.html#remove-a-profile',
+    'clients/macos/network': '../../user/macos/index.html#connect',
+    'clients/windows/installation': '../../user/windows/index.html',
+}
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']

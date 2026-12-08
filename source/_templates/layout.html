@@ -20,6 +20,14 @@
   </nav>
 {% endblock %}
 
+{# On a guide's pages, conf.py narrows the toctree to that guide #}
+{% block menu %}
+  {%- if uh_guide %}
+    <p class="caption" role="heading"><a class="uh-guide-title" href="{{ pathto(uh_guide) }}">{{ uh_guide_title }}</a></p>
+  {%- endif %}
+  {{ super() }}
+{% endblock %}
+
 {% block sidebartitle %}
   {%- include "searchbox.html" %}
 {% endblock %}

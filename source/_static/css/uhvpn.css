@@ -492,7 +492,94 @@ code, kbd, pre, samp, .rst-content code, .rst-content tt, .rst-content pre {
   color: var(--uh-text);
 }
 
+/* Splash: pick the user or administrator guide */
+.rst-content:has(.uh-splash) > div[aria-label="Page navigation"] {
+  display: none;
+}
+
+.rst-content .uh-splash {
+  margin-top: 1.5rem;
+}
+
+.uh-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.uh-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  background-color: var(--uh-card);
+  border: 1px solid var(--uh-line);
+  border-radius: var(--uh-radius);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.uh-card:hover, .uh-card:focus-within {
+  border-color: var(--uh-accent);
+  transform: translateY(-2px);
+}
+
+.rst-content .uh-card p {
+  color: var(--uh-sub);
+  margin-bottom: 1rem;
+}
+
+.rst-content .uh-card p.uh-card-title {
+  font-family: var(--uh-font-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--uh-text);
+  margin-bottom: 0.75rem;
+}
+
+.rst-content .uh-card p:last-child {
+  margin: auto 0 0;
+  font-weight: 600;
+}
+
+.rst-content .uh-card p:last-child a::after {
+  content: " \2192";
+}
+
+/* The whole card is the link */
+.rst-content .uh-card p:last-child a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--uh-radius);
+}
+
+.rst-content .uh-card a:focus-visible {
+  outline: none;
+}
+
+.rst-content .uh-splash-help {
+  margin-top: 2rem;
+  color: var(--uh-sub);
+  font-size: 0.9rem;
+}
+
+.wy-menu-vertical p.caption a.uh-guide-title {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+}
+
+.wy-menu-vertical p.caption a.uh-guide-title:hover {
+  color: var(--uh-accent-hover);
+}
+
 @media screen and (max-width: 768px) {
+  .uh-cards {
+    grid-template-columns: 1fr;
+  }
+
   .uh-navbar {
     padding: 0 1rem;
   }

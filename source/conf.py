@@ -4,15 +4,10 @@
 # list see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
-# -- Path setup --------------------------------------------------------------
+import os
 
-# If extensions (or modules to document with autodoc) are in another directory,
-# add these directories to sys.path here. If the directory is relative to the
-# documentation root, use os.path.abspath to make it absolute, like shown here.
-#
-# import os
-# import sys
-# sys.path.insert(0, os.path.abspath('.'))
+from sphinx import addnodes
+from sphinx.environment.adapters.toctree import _resolve_toctree
 
 
 # -- Project information -----------------------------------------------------
@@ -32,6 +27,7 @@ version = release
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
 extensions = [
+    'sphinx_reredirects',
 ]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -71,3 +67,97 @@ html_favicon = '_static/favicon.png'
 
 # Set page title
 html_title = 'UH VPN'
+
+
+# -- Redirects for moved pages -----------------------------------------------
+
+_MOVED = {
+    'clients/': 'user/',
+    'website/': 'admin/management/',
+    'setup-guides/': 'admin/setup/',
+    'servers/': 'admin/servers/',
+}
+
+# Pages before the user/admin split; apps and uh-vpn.com link to some of these
+_OLD_DOCS = """
+clients/index clients/android/index clients/android/adding-profile
+clients/android/deleting-profile clients/android/network clients/ios/index
+clients/ios/adding-profile clients/ios/deleting-profile clients/ios/network
+clients/linux/index clients/macos/index clients/macos/adding-profile
+clients/macos/deleting-profile clients/macos/network clients/windows/index
+clients/windows/installation
+website/index website/accounts website/devices/index website/devices/creating
+website/devices/deleting website/devices/export website/groups/index
+website/groups/admins website/groups/billing website/groups/creating
+website/groups/deleting website/groups/editing website/people/index
+website/people/creating website/people/deleting website/people/editing
+website/servers/index website/servers/api-tokens website/servers/creating
+website/servers/custom-crypto website/servers/deleting website/servers/dualstack
+website/servers/editing website/servers/inter-client website/servers/split-routing
+setup-guides/index setup-guides/aws setup-guides/ubuntu
+setup-guides/digital-ocean/index setup-guides/digital-ocean/private-network
+servers/index servers/adding-servers servers/installation servers/logging
+servers/removing-servers servers/upgrading
+""".split()
+
+
+def _redirect(old, new):
+    # Relative, as RTD serves the docs under /en/latest/
+    return '../' * old.count('/') + new + '.html'
+
+
+def _new_docname(old):
+    for prefix, new in _MOVED.items():
+        if old.startswith(prefix):
+            return new + old[len(prefix):]
+
+
+redirects = {old: _redirect(old, _new_docname(old)) for old in _OLD_DOCS}
+redirects['security'] = _redirect('security', 'admin/security')
+# Pages renamed within user/ or admin/ go here, e.g. redirects['clients/ios/network'] = _redirect(...)
+
+# A redirect would overwrite a page that hasn't moved yet
+redirects = {old: new for old, new in redirects.items() if not os.path.exists(f'{old}.rst')}
+
+
+# -- Sidebar per guide -------------------------------------------------------
+
+_GUIDES = ('user/index', 'admin/index')
+
+
+def _guide_for(env, docname):
+    """The guide index a page sits under, following the toctree up to the root."""
+    parents = {child: parent for parent, children in env.toctree_includes.items() for child in children}
+    seen = set()
+    while docname and docname not in _GUIDES and docname not in seen:
+        seen.add(docname)
+        docname = parents.get(docname)
+    return docname if docname in _GUIDES else None
+
+
+def _guide_sidebar(app, pagename, templatename, context, doctree):
+    """User pages show only the user guide in the sidebar, admin pages only the admin guide."""
+    guide = _guide_for(app.env, pagename)
+    if not guide:
+        return
+
+    def toctree(collapse=True, maxdepth=0, includehidden=True, titles_only=False, **kwargs):
+        resolved = [
+            _resolve_toctree(app.env, pagename, app.builder, node, prune=True, maxdepth=int(maxdepth),
+                             titles_only=titles_only, collapse=collapse, includehidden=includehidden)
+            for node in app.env.get_doctree(guide).findall(addnodes.toctree)
+        ]
+        resolved = [node for node in resolved if node is not None]
+        if not resolved:
+            return ''
+        for node in resolved[1:]:
+            resolved[0].extend(node.children)
+        return app.builder.render_partial(resolved[0])['fragment']
+
+    context['toctree'] = toctree
+    context['uh_guide'] = guide
+    context['uh_guide_title'] = app.env.titles[guide].astext()
+
+
+def setup(app):
+    app.connect('html-page-context', _guide_sidebar)

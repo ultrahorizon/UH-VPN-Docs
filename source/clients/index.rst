@@ -11,12 +11,10 @@ Connect with a client app
    Approve the operating system's VPN permission request if prompted.
 4. Open a resource you expect to reach. Disconnect from the app when finished.
 
-In apps that support v3 server locations, selecting a server clears the
-previous server pin. If your administrator set a custom point, the app centres
-the globe on it immediately. Otherwise the app resolves the selected server's
-address on your network and looks up that IP's location. If coordinates are
-available, the globe centres on them. If the lookup fails, the globe stays
-unpinned and you can still connect.
+In apps that support v3 server locations, the globe faces you while you are
+disconnected. When you connect, it turns to the city your administrator chose
+for the server. Otherwise there is no pin and, while connected, the globe
+slowly spins.
 
 If your organisation's profile turns grey and its server list is empty after a
 refresh, ask your administrator whether the group is frozen. Keep the profile

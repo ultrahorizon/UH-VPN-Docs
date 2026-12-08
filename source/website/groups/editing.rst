@@ -11,8 +11,6 @@ the preview and select **Save changes**. Device enrolment emails use the
 organisation logo when configured and the UH VPN logo otherwise. Native apps
 receive branding changes when their profiles refresh.
 
-Choose **Preview server** to see its **Custom point** or the site's
-**Estimated** location. The preview clears the pin when coordinates are
-unavailable. Apps in automatic mode look up the endpoint on their own
-network. To specify a point for every app, :doc:`edit the server's globe
-location <../servers/editing>`.
+Choose **Preview server** to see its pin. A server with no location shows no
+pin. To set a city, :doc:`edit the server's globe location
+<../servers/editing>`.

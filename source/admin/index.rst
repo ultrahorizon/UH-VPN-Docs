@@ -29,7 +29,7 @@ Hosting on AWS or DigitalOcean? Read :doc:`setup/cloud` first.
    :caption: Management
    :maxdepth: 1
 
-   management/index
+   Overview <management/index>
    management/groups
    management/servers
    management/network

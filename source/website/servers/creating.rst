@@ -10,8 +10,8 @@ In the group, choose **Servers → Add server**.
   Clear **UDP** for a TCP instance.
 * Under **Globe location**, keep **No location** or choose **City**. The list
   shows the 100 largest cities first; type a name or filter by country to find
-  others. Apps pin the server at the city you choose. With no location, there
-  is no pin and the globe spins.
+  others. When you connect, apps turn the globe to the city you choose. With no
+  location, there is no pin and, while connected, the globe slowly spins.
 * **Tunnel networks** assign addresses to VPN devices. Choose ranges that do
   not conflict with networks clients must reach. See :doc:`dualstack` for
   routed IPv6.
